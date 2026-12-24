@@ -1,14 +1,18 @@
-yaml
-name: build
-on: [push, workflow_dispatch]
-jobs:
-  windows:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: cmake -B build
-      - run: cmake --build build --config Release
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Forge-Windows
-          path: build/Forge_artefacts/Release/VST3
+{
+  "name": "build",
+  "on": ["push", "workflow_dispatch"],
+  "jobs": {
+    "windows": {
+      "runs-on": "windows-latest",
+      "steps": [
+        { "uses": "actions/checkout@v4" },
+        { "run": "cmake -B build" },
+        { "run": "cmake --build build --config Release" },
+        {
+          "uses": "actions/upload-artifact@v4",
+          "with": { "name": "Forge-Windows", "path": "build/Forge_artefacts/Release/VST3" }
+        }
+      ]
+    }
+  }
+}
